@@ -800,7 +800,7 @@ public class SalesController implements Initializable, IFXML {
         double lnSubTotal = Double.valueOf(poTrans.getMaster("nTranTotl").toString()) + Double.valueOf(poTrans.getMaster("nFreightx").toString());
         double lnVATRatex = Double.valueOf(poTrans.getMaster("nVATRatex").toString());
         double lnVATExcls = lnSubTotal / lnVATRatex;
-        double lnDiscount = lnVATExcls * Double.valueOf(poTrans.getMaster("nDiscount").toString());
+        double lnDiscount = lnVATExcls * (Double.valueOf(poTrans.getMaster("nDiscount").toString()));
         double lnAddDiscx = Double.valueOf(poTrans.getMaster("nAddDiscx").toString()) / lnVATRatex;
         double lnVATSales = lnVATExcls - (lnDiscount + lnAddDiscx);
         double lnVATAmntx = lnVATSales * 0.12;
@@ -813,7 +813,7 @@ public class SalesController implements Initializable, IFXML {
         lblAddVat.setText(String.valueOf(CommonUtils.NumberFormat(lnVATAmntx, "#,##0.00")));        
         lblAmountDue.setText(String.valueOf(CommonUtils.NumberFormat(lnAmntDuex, "#,##0.00")));
         
-    }
+     }
 
     public void loadTransaction() {
         lblOrderNo.setText((String) poTrans.getMaster("sTransNox"));        
@@ -821,7 +821,7 @@ public class SalesController implements Initializable, IFXML {
         txtField03.setText(CommonUtils.xsDateMedium((Date) poTrans.getMaster("dTransact")));
         
         txtField09.setText(CommonUtils.NumberFormat(Double.valueOf(poTrans.getMaster("nTranTotl").toString()), "#,##0.00"));
-        txtField11.setText(CommonUtils.NumberFormat(Double.valueOf(poTrans.getMaster("nDiscount").toString()), "#,##0.00"));
+        txtField11.setText(CommonUtils.NumberFormat(Double.valueOf(poTrans.getMaster("nDiscount").toString())*100, "#,##0.00"));
         txtField12.setText(CommonUtils.NumberFormat(Double.valueOf(poTrans.getMaster("nAddDiscx").toString()), "#,##0.00"));
         txtField13.setText(CommonUtils.NumberFormat(Double.valueOf(poTrans.getMaster("nFreightx").toString()), "#,##0.00"));
         txtField14.setText(CommonUtils.NumberFormat(Double.valueOf(poTrans.getMaster("nAmtPaidx").toString()), "#,##0.00"));
@@ -998,33 +998,28 @@ public class SalesController implements Initializable, IFXML {
                         txtField.setText(CommonUtils.NumberFormat(Double.valueOf(poTrans.getMaster("nVATRatex").toString()), "0.00"));
                         loadDetail2Grid();
                         break;
-                    /*case 11:
+                    case 11:
                         try {
                             lnValue = Double.parseDouble(lsValue);
-                        } catch (NumberFormatException e) {
+                        } catch (Exception e) {
                             lnValue = 0.0;
                         }
                         
-                        if (lnValue > 1 ){
-                            poTrans.setMaster("nDiscount", 0);
-                            txtField.setText(CommonUtils.NumberFormat(Double.valueOf(poTrans.getMaster("nDiscount").toString()), "0.00"));
-                        } else{
-                            poTrans.setMaster("nDiscount", (lnValue > 0 ? lnValue : 0));
-                            txtField.setText(CommonUtils.NumberFormat(Double.valueOf(poTrans.getMaster("nDiscount").toString()), "0.00"));
-                        }
+                        poTrans.setMaster("nDiscount", (lnValue > 100 ? 1 : lnValue/100));
+                        txtField.setText(CommonUtils.NumberFormat(Double.valueOf(poTrans.getMaster("nDiscount").toString())*100, "0.00"));
                         loadDetail2Grid();
                         break;
+                        
                     case 12:
                         try {
                             lnValue = Double.parseDouble(lsValue);
-                        } catch (NumberFormatException e) {
+                        } catch (Exception e) {
                             lnValue = 0.0;
                         }
-                        
                         poTrans.setMaster("nAddDiscx", lnValue);
-                        txtField.setText(CommonUtils.NumberFormat(Double.valueOf(poTrans.getMaster("nAddDiscx").toString()), "#,##0.00"));
+                        txtField.setText(CommonUtils.NumberFormat(Double.valueOf(poTrans.getMaster("nAddDiscx").toString()), "0.00"));
                         loadDetail2Grid();
-                        break;*/
+                        break;   
                     case 13:
                         try {
                             lnValue = Double.parseDouble(lsValue);
